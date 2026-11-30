@@ -259,3 +259,15 @@ footer:has(#offline[hidden]) { display: none; }
 .privacy-note [lang=en] { color: #76658d; }
 .privacy-note label { display: flex; align-items: center; gap: 10px; }
 .privacy-note input { width: 20px; height: 20px; }
+
+/* Persistent drag instructions: the example is separate from the puzzle. */
+.drag-guide { max-width: 430px; margin: 0 auto 12px; padding: 12px 14px; border: 1px solid #d7c3e9; border-radius: 12px; background: #f8f3fc; }
+.drag-guide p { margin: 0; color: var(--purple); font-weight: 700; line-height: 1.35; }
+.drag-guide p[lang="en"] { margin-top: 4px; color: #375b82; font-weight: 400; font-size: .9rem; }
+.drag-mouse { display: none; }
+@media (hover: hover) and (pointer: fine) { .drag-touch { display: none; } .drag-mouse { display: block; } }
+.drag-example { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; padding-bottom: 9px; }
+.example-label { color: var(--purple); font-size: .85rem; font-weight: 700; }
+.example-word { position: relative; display: flex; border-radius: 8px; background: #e4cef6; color: var(--purple); }
+.example-word > span { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #b99ccd; font-weight: 750; }
+.example-word::after { content: '➜'; position: absolute; left: 4px; right: 3px; bottom: -15px; height: 12px; border-bottom: 2px solid var(--purple); text-align: right; line-height: 22px; font-size: 18px; }
