@@ -41,7 +41,7 @@ const instructions = {
   name: [
     ['Lihat gambar dan cuba sebut namanya.', 'Look at the picture and try to name it.'],
     ['Tekan <strong>Jawapan</strong> untuk mendengar perkataan.', 'Tap <strong>Jawapan</strong> to hear the word.'],
-    ['Seret pada huruf, atau ketik huruf pertama dan terakhir. Tekan <strong>Langkau</strong> jika perlu.', 'Drag across the letters, or tap the first and last letters. Tap <strong>Langkau</strong> to skip.'],
+    ['Seret jari dari huruf pertama hingga huruf terakhir. Tekan <strong>Langkau</strong> jika perlu.', 'Drag from the first letter to the last letter. Tap <strong>Langkau</strong> to skip.'],
   ],
   choose: [
     ['Pilih <strong>Dengar</strong> atau <strong>Baca</strong>, kemudian pilih bilangan gambar.', 'Choose <strong>Dengar</strong> (listen) or <strong>Baca</strong> (read), then choose how many pictures to show.'],
@@ -242,6 +242,14 @@ function renderName() {
       <p class="feedback" id="feedback" role="status"></p>
     </div>
     <div class="practice">
+      <aside class="drag-guide" aria-label="Cara memilih perkataan">
+        <p class="drag-touch">Seret jari dari huruf pertama hingga huruf terakhir.</p>
+        <p class="drag-mouse">Klik dan seret dari huruf pertama hingga huruf terakhir.</p>
+        <p lang="en">Drag from the first letter to the last letter.</p>
+        <div class="drag-example" role="img" aria-label="Contoh: seret dari G hingga U untuk memilih GARPU">
+          <span class="example-label">Contoh</span><span class="example-word" aria-hidden="true">${[...'GARPU'].map(letter => `<span>${letter}</span>`).join('')}</span>
+        </div>
+      </aside>
       <div class="grid" id="grid" role="group" aria-label="Petak huruf ${gridSize} darab ${gridSize}" style="--size:${gridSize}">
         ${puzzle.letters.map((letter, i) => `<button type="button" class="cell" data-cell="${i}" tabindex="${i === 0 ? 0 : -1}" aria-label="${letter}, baris ${Math.floor(i / gridSize) + 1}, lajur ${i % gridSize + 1}" aria-pressed="false">${letter}</button>`).join('')}
       </div>
@@ -338,11 +346,11 @@ function tapCell(i) {
   if (first === null) {
     first = i;
     mark([i]);
-    message('Pilih huruf terakhir.');
+    message('');
   } else if (first === i) {
     first = null;
     mark();
-    message('Pilih huruf pertama.');
+    message('');
   } else submit(first, i);
 }
 
@@ -568,7 +576,7 @@ app.addEventListener('keydown', event => {
   } else if (event.key === 'Escape') {
     first = null;
     mark();
-    message('Pilih huruf pertama.');
+    message('');
   }
 });
 
