@@ -53,7 +53,7 @@ test('service worker precaches scoped assets, removes obsolete caches, and serve
   await lifecycle('install');
   await lifecycle('activate');
   assert(claimed);
-  assert.deepEqual([...stores.keys()], ['unrelated-cache', `kata-harian:${scope}:v22`]);
+  assert.deepEqual([...stores.keys()], ['unrelated-cache', `kata-harian:${scope}:v23`]);
 
   online = false;
   const get = (path, options = {}) => new Promise(resolve => events.get('fetch')({
@@ -61,6 +61,7 @@ test('service worker precaches scoped assets, removes obsolete caches, and serve
     respondWith: resolve,
   }));
   assert.match(await (await get('./', {mode: 'navigate'})).text(), /Kata Harian/);
+  assert.equal((await get('./assets/icons/anak-bijak.jpg')).status, 200);
   for (const image of mediaFiles) {
     assert.equal((await get(image)).status, 200);
     await readFile(new URL(image, new URL('../', import.meta.url)));
