@@ -271,3 +271,12 @@ footer:has(#offline[hidden]) { display: none; }
 .example-word { position: relative; display: flex; border-radius: 8px; background: #e4cef6; color: var(--purple); }
 .example-word > span { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #b99ccd; font-weight: 750; }
 .example-word::after { content: '➜'; position: absolute; left: 4px; right: 3px; bottom: -15px; height: 12px; border-bottom: 2px solid var(--purple); text-align: right; line-height: 22px; font-size: 18px; }
+
+/* Main-menu Instagram footer; artwork is half the draft's 150px width. */
+.instagram-note { margin: 28px auto 0; text-align: center; color: var(--purple); }
+.instagram-note p { font-size: 1rem; font-weight: 700; }
+.instagram-link { display: inline-flex; padding: 6px; margin-top: 4px; border-radius: 6px; }
+.instagram-link:focus-visible { outline: 3px solid #71309b; outline-offset: 3px; }
+.instagram-link:hover { background: var(--lavender); }
+.instagram-logo { display: block; position: relative; width: 75px; height: 60px; overflow: hidden; }
+.instagram-logo img { position: absolute; width: 116.36px; height: auto; max-width: none; left: -20.68px; top: -23.53px; }
