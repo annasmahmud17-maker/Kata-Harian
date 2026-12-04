@@ -134,12 +134,6 @@ function home() {
     ${Object.entries(activityNames).map(([key, title]) => `<button class="activity-card" data-action="mode" data-value="${key}"><span><strong>${title}</strong><small>${choiceLabels[key][0]}</small><small lang="en">${choiceLabels[key][1]}</small></span><span aria-hidden="true">›</span></button>`).join('')}
   </div>
   <div id="install-area">${installed() ? '' : buttons('install', 'Pasang Aplikasi', 'quiet')}${!installed() ? '<div id="install-help" class="note" hidden></div>' : ''}</div>
-  <section class="instagram-note" aria-label="Instagram Anak Bijak Play">
-    <p>Ikuti Kami di Instagram:</p>
-    <a class="instagram-link" href="https://www.instagram.com/anakbijakplay?avpt=OWM0MnltMWRzNmI5" target="_blank" rel="noopener noreferrer" aria-label="Ikuti Anak Bijak Play di Instagram (buka tab baharu)">
-      <span class="instagram-logo"><img src="./assets/icons/anak-bijak.jpg" alt="Anak Bijak" width="1508" height="1536" loading="lazy"></span>
-    </a>
-  </section>
   <details class="privacy-note"><summary>Privasi / <span lang="en">Privacy</span></summary>
     <p>Statistik tanpa nama membantu kami menambah baik aplikasi. Tiada nama, jawapan, markah atau maklumat kesihatan direkodkan.</p>
     <p lang="en">Anonymous usage counts help us improve the app. Names, answers, scores and health information are not recorded.</p>
